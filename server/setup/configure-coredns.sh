@@ -59,6 +59,7 @@ cat <<EOF >"${corefile_path}"
     prometheus localhost:9153
     hosts /etc/coredns/hosts {
         reload 5s
+        no_reverse
         fallthrough
     }
     forward . tls://8.8.8.8 tls://8.8.4.4 tls://2001:4860:4860::8888 tls://2001:4860:4860::8844 {
@@ -104,8 +105,8 @@ WantedBy=multi-user.target
 EOF
 
 # add service to periodically fetch hosts
-# see: https://github.com/StevenBlack/hosts
-# adware + malware => 0.0.0.0
+# see: https://github.com/hagezi/dns-blocklists
+# ads + trackers + malware => 0.0.0.0
 readonly update_hosts_script_src="${SCRIPT_DIR}/../utils/update-hosts.sh"
 readonly update_hosts_script="${coredns_config_dir}/update-hosts.sh"
 # cat because i'm lazy and we want to copy a single file but
