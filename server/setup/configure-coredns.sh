@@ -27,6 +27,8 @@ chmod +x "${install_coredns_script}"
 cat <<EOF >/etc/systemd/system/update-coredns.service
 [Unit]
 Description=Updates CoreDNS install
+After=network-online.target coredns.service
+Wants=network-online.target
 
 [Service]
 Type=simple
@@ -40,7 +42,6 @@ cat <<EOF >/etc/systemd/system/update-coredns.timer
 Description=Schedule CoreDNS updates
 
 [Timer]
-Persistent=true
 OnBootSec=120
 OnCalendar=*-*-* *:01:00
 
@@ -115,6 +116,8 @@ chmod +x "${update_hosts_script}"
 cat <<EOF >/etc/systemd/system/update-coredns-hosts.service
 [Unit]
 Description=Updates CoreDNS hosts file
+After=network-online.target coredns.service
+Wants=network-online.target
 
 [Service]
 Type=simple
@@ -129,7 +132,6 @@ cat <<EOF >/etc/systemd/system/update-coredns-hosts.timer
 Description=Schedule CoreDNS hosts updates
 
 [Timer]
-Persistent=true
 OnBootSec=120
 OnCalendar=*-*-* *:20:00
 
