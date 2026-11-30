@@ -11,7 +11,7 @@ AGENT_CONFIG_DIR="${AGENT_CONFIG_DIR:-${HOME}/agent-config}"
 
 # NOTE: this may need a security key touch, github SSH is used even for https URLs
 if [ ! -d "${AGENT_CONFIG_DIR}/.git" ]; then
-  if command -v gh >/dev/null; then
+  if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
     gh repo clone "${AGENT_CONFIG_REPO}" "${AGENT_CONFIG_DIR}"
   else
     git clone "git@github.com:${AGENT_CONFIG_REPO}.git" "${AGENT_CONFIG_DIR}"
