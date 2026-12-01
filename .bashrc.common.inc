@@ -22,7 +22,7 @@ export EDITOR=nano
 # GOLANG
 [[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm"
 export GOPATH=$HOME/go
-export PATH=$PATH:$GOPATH/bin
+export PATH=$PATH:$GOPATH/bin:$HOME/agent-config/bin
 #===============================================================================
 # Aliases and Functions
 #===============================================================================
