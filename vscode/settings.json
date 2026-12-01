@@ -45,5 +45,10 @@
     // shared agent config from utils/setup_agent_config.sh is linked into
     // ~/.claude/rules and ~/.claude/skills, which copilot reads by default
     "chat.useAgentSkills": true,
-    "chat.includeApplyingInstructions": true
+    "chat.includeApplyingInstructions": true,
+    "chat.tools.terminal.autoApprove": {
+        "gh-ro": true,
+        "git-ro": true,
+        "post-draft-review": true
+    }
 }
